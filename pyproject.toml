@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skrg-eta"
+version = "0.1.0"
+description = "Predicción de ETA para llegadas a SKRG (José María Córdova, Rionegro) con datos ADS-B en tiempo real"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.31"]
+
+[project.optional-dependencies]
+# Para escribir al Volume de Databricks desde fuera (GitHub Actions / local)
+ingest = ["databricks-sdk>=0.40"]
+dev = ["pytest>=8", "ruff>=0.6", "pandas>=2.2", "numpy>=1.26", "build>=1.2"]
+
+[project.scripts]
+skrg-ingest = "skrg_eta.ingestion.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
