@@ -1,0 +1,9 @@
+import os
+from dotenv import load_dotenv
+from skrg_eta.ingestion.opensky import OpenSkyClient
+from skrg_eta.config import BBOX
+
+load_dotenv()  # <-- Lee tu archivo .env y lo carga en os.environ
+
+os_ = OpenSkyClient(os.environ["OPENSKY_CLIENT_ID"], os.environ["OPENSKY_CLIENT_SECRET"])
+print(len(os_.states(BBOX)["states"] or []), "aviones en OpenSky")
